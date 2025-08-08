@@ -1,0 +1,27 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: javawebappdeployment
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: java-web-app
+      version: v1
+      color: blue
+  template:
+    metadata:
+      name: javawebapppod
+      labels:
+        app: java-web-app
+        version: v1
+        color: blue
+    spec:
+      containers:
+        - name: javawebapppod
+          image: ashokit/javawebapp
+          imagePullPolicy: always
+          ports:
+            - containerPort: 8080
+...

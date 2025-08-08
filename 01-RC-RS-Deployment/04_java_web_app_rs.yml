@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: replicaSet
+metadata:
+  name: javawebapprs
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: javawebapp
+  template:
+    metadata:
+      name: javawebapppod
+      labels:
+        app: javawebapp
+    spec:
+      containers:
+        - name: javawebappcontainer
+          image: ashokit/javawebapp
+          ports:
+            - containerPort:8080
